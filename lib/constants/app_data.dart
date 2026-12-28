@@ -114,7 +114,7 @@ final List<Experience> experiences = [
     title: 'Associate Software Engineer (Flutter)',
     companyName: 'Exchek, Bengaluru',
     icon: 'assets/images/company/exchek.png',
-    iconBg: Color(0xFF1D1836),
+    iconBg: Color(0xFFFFFFFF),
     date: 'June 2026 – Present',
     points: [
       'Building and maintaining the Customer Remittance Application and Partner Network Portal across Android, iOS, and Web using Flutter and BLoC.',
