@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio_3d/utils/app_toast.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_config.dart';
 import '../../utils/responsive.dart';
@@ -146,7 +147,37 @@ class _ContactForm extends StatelessWidget {
                 title: AppConfig.contactHead,
                 animate: false,
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  _ContactChip(
+                    icon: Icons.location_on_outlined,
+                    label: AppConfig.location,
+                  ),
+                  _ContactChip(
+                    icon: Icons.email_outlined,
+                    label: AppConfig.email,
+                    onTap: () => launchUrl(
+                      Uri.parse('mailto:${AppConfig.email}'),
+                    ),
+                  ),
+                  _ContactChip(
+                    icon: Icons.phone_outlined,
+                    label: AppConfig.phone,
+                    onTap: () => launchUrl(
+                      Uri.parse('tel:${AppConfig.phone.replaceAll(' ', '')}'),
+                    ),
+                  ),
+                  _ContactChip(
+                    icon: Icons.code_rounded,
+                    label: 'github.com/kupendraV39',
+                    onTap: () => launchUrl(Uri.parse(AppConfig.githubUrl)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
 
               _FormField(
                 label: AppConfig.contactNameLabel,
@@ -209,6 +240,50 @@ class _ContactForm extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ContactChip extends StatelessWidget {
+  const _ContactChip({
+    required this.icon,
+    required this.label,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final child = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.tertiary,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.secondary.withOpacity(0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: AppColors.accent),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: GoogleFonts.poppins(
+              fontSize: 12,
+              color: AppColors.white100,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (onTap == null) return child;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(onTap: onTap, child: child),
     );
   }
 }

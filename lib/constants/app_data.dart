@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/nav_link.dart';
 import '../models/service.dart';
-import '../models/technology.dart';
 import '../models/experience.dart';
 import '../models/testimonial.dart';
 import '../models/project.dart';
@@ -20,59 +19,159 @@ const List<NavLink> navLinks = [
 // ── Services (About cards) ────────────────────────────────────────────────────
 const List<Service> services = [
   Service(
-      title: 'Mobile App Development (Flutter)', icon: 'assets/images/web.png'),
+    title: 'Cross-Platform Flutter (Mobile & Web)',
+    icon: 'assets/images/mobile.png',
+  ),
   Service(
-      title: 'Backend Systems (Spring Boot)', icon: 'assets/images/mobile.png'),
+    title: 'Java & Spring Boot Backends',
+    icon: 'assets/images/backend.png',
+  ),
   Service(
-      title: 'API Development & Integration',
-      icon: 'assets/images/backend.png'),
-  Service(title: 'AI-powered Features', icon: 'assets/images/creator.png'),
+    title: 'Security & Session Architecture',
+    icon: 'assets/images/web.png',
+  ),
+  Service(
+    title: 'AI & LLM Integration (Spring AI)',
+    icon: 'assets/images/creator.png',
+  ),
 ];
 
-// ── Technologies (Tech section) ───────────────────────────────────────────────
-const List<Technology> technologies = [
-  Technology(name: 'HTML 5', icon: 'assets/images/tech/html.png'),
-  Technology(name: 'CSS 3', icon: 'assets/images/tech/css.png'),
-  Technology(name: 'JavaScript', icon: 'assets/images/tech/javascript.png'),
-  // Technology(name: 'TypeScript', icon: 'assets/images/tech/typescript.png'),
-  Technology(name: 'React JS', icon: 'assets/images/tech/reactjs.png'),
-  // Technology(name: 'Redux Toolkit', icon: 'assets/images/tech/redux.png'),
-  Technology(name: 'Tailwind CSS', icon: 'assets/images/tech/tailwind.png'),
-  Technology(name: 'Node JS', icon: 'assets/images/tech/nodejs.png'),
-  // Technology(name: 'MongoDB', icon: 'assets/images/tech/mongodb.png'),
-  // Technology(name: 'Three JS', icon: 'assets/images/tech/threejs.svg'),
-  Technology(name: 'git', icon: 'assets/images/tech/git.png'),
-  Technology(name: 'figma', icon: 'assets/images/tech/figma.png'),
-  Technology(name: 'docker', icon: 'assets/images/tech/docker.png'),
+// ── Technical Skills (Grouped by resume categories) ───────────────────────────
+class SkillCategory {
+  const SkillCategory({
+    required this.title,
+    required this.skills,
+  });
+
+  final String title;
+  final List<String> skills;
+}
+
+const List<SkillCategory> skillCategories = [
+  SkillCategory(
+    title: 'Mobile & Web',
+    skills: [
+      'Flutter',
+      'Dart',
+      'flutter_bloc',
+      'Provider',
+      'GoRouter',
+      'Flutter Web',
+      'Responsive UI Development',
+    ],
+  ),
+  SkillCategory(
+    title: 'Backend',
+    skills: [
+      'Java (8/11/17)',
+      'Spring Boot',
+      'Spring MVC',
+      'Spring AI',
+      'REST APIs',
+      'Hibernate',
+      'JPA',
+      'JDBC',
+      'Ollama',
+    ],
+  ),
+  SkillCategory(
+    title: 'Databases',
+    skills: [
+      'MySQL',
+      'PostgreSQL',
+      'Firebase',
+    ],
+  ),
+  SkillCategory(
+    title: 'Architecture & Security',
+    skills: [
+      'Clean Architecture',
+      'MVVM',
+      'System Design (HLD/LLD)',
+      'AES-GCM 256 Encryption',
+      'PointyCastle',
+    ],
+  ),
+  SkillCategory(
+    title: 'Testing & Tools',
+    skills: [
+      'SonarQube',
+      'bloc_test',
+      'mocktail',
+      'Git',
+      'GitHub',
+      'JIRA',
+      'Postman',
+      'Maven',
+      'Agile/Scrum',
+    ],
+  ),
 ];
 
 // ── Work Experience ───────────────────────────────────────────────────────────
 final List<Experience> experiences = [
   const Experience(
-    title: 'Software Engineer',
-    companyName: 'DBQ Technology',
-    icon: 'assets/images/company/dbq.png',
-    iconBg: Color(0xFF383E56),
-    date: '2025 - Present',
+    title: 'Associate Software Engineer (Flutter)',
+    companyName: 'Exchek, Bengaluru',
+    icon: 'assets/images/company/exchek.png',
+    iconBg: Color(0xFF1D1836),
+    date: 'June 2026 – Present',
     points: [
-      'Developing mobile applications using Flutter with a focus on performance and responsive UI.',
-      'Integrating REST APIs with frontend applications for seamless data flow.',
-      'Collaborating with backend teams to design and consume scalable APIs.',
-      'Working on real-time features and improving user experience across devices.',
+      'Building and maintaining the Customer Remittance Application and Partner Network Portal across Android, iOS, and Web using Flutter and BLoC.',
+      'Implemented client-side AES-GCM 256 encryption (PointyCastle with dynamic IVs) for credential hashing and sensitive payment data transmission.',
+      'Built proactive token refresh scheduling with mutex locks via Dio interceptors, a 10-minute inactivity watchdog, and a Web DOM visibility observer to prevent session drift in backgrounded browser tabs.',
+      'Engineered a 3-tier Partner KYC onboarding pipeline with real-time NSDL PAN validation, bank account IFSC verification, document upload, and lifecycle state management (Approved, Input Required, Rejected).',
+      'Optimized Flutter Web bundle size and rendering, and enforced SonarQube quality gates and bloc_test suites.',
     ],
   ),
   const Experience(
-    title: 'Intern',
-    companyName: 'Tezhire',
+    title: 'Associate Software Engineer (Flutter)',
+    companyName: 'DBQ Technologies Private Limited, Bengaluru',
+    icon: 'assets/images/company/dbq.jpg',
+    iconBg: Color(0xFF383E56),
+    date: 'June 2025 – May 2026',
+    points: [
+      'Deployed as a client engineer on the Exchek cross-border fintech platform.',
+      'Built a responsive component design system (typography, color tokens, and atomic widgets) that reduced code duplication across screens.',
+      'Developed adaptive layouts for Mobile (<600px), Tablet (600–1023px), and Desktop (≥1024px) screen sizes.',
+      'Integrated secure REST APIs for onboarding, KYC, and multi-currency transactions using flutter_bloc and repository patterns.',
+      'Participated in Agile/Scrum sprints, daily stand-ups, and pull request reviews.',
+    ],
+  ),
+  const Experience(
+    title: 'Software Engineer Intern',
+    companyName: 'TezHire AI, Bengaluru',
     icon: 'assets/images/company/tezhire.png',
     iconBg: Color(0xFFE6DEDD),
-    date: 'Jan 2025 - May 2025',
+    date: 'Jan 2025 – May 2025',
     points: [
-      'Developed backend services using Java and Spring Boot.',
-      'Designed and implemented REST APIs for application features.',
-      'Worked with PostgreSQL for database design and CRUD operations.',
-      'Tested APIs and ensured data consistency and performance.',
+      'Developed RESTful backend services for candidate profiling using Java and Spring Boot with a layered Controller-Service-Repository architecture.',
+      'Implemented relational database schemas and CRUD operations using Hibernate, JPA, and MySQL, with query optimization for frequent candidate searches.',
+      'Added centralized exception handling (@RestControllerAdvice) and request validations to reduce unhandled server errors.',
+      'Performed API debugging and regression testing using Postman.',
+      'Worked in Agile/Scrum sprints with JIRA and Git/GitHub pull request workflows.',
     ],
+  ),
+];
+
+// ── Education ─────────────────────────────────────────────────────────────────
+class EducationItem {
+  const EducationItem({
+    required this.degree,
+    required this.institution,
+    required this.year,
+  });
+
+  final String degree;
+  final String institution;
+  final String year;
+}
+
+const List<EducationItem> educationList = [
+  EducationItem(
+    degree: 'B.Tech – Electronics & Communication Engineering',
+    institution: 'Kuppam Engineering College, Andhra Pradesh',
+    year: '2023',
   ),
 ];
 
@@ -107,40 +206,32 @@ const List<Testimonial> testimonials = [
 // ── Projects ──────────────────────────────────────────────────────────────────
 const List<Project> projects = [
   Project(
-    name: 'AI Chat Application',
+    name: 'AI-Powered Chat Application',
     description:
-        'A real-time AI-powered chat application built using Flutter and Spring Boot. Integrated Spring AI to generate intelligent responses, with REST APIs handling communication between frontend and backend. Designed a scalable architecture and implemented secure data handling.',
+        'Built an end-to-end multi-turn AI assistant integrating local open-source LLMs via Ollama and a Spring AI backend with token streaming. Features a responsive Flutter UI with real-time streaming, markdown rendering, syntax highlighting, conversation state caching, token rate limiting, PostgreSQL persistence, and prompt injection mitigation filters.',
     tags: [
       ProjectTag(name: 'flutter', colorType: 'blue'),
       ProjectTag(name: 'springboot', colorType: 'green'),
       ProjectTag(name: 'springai', colorType: 'pink'),
-      ProjectTag(name: 'restapi', colorType: 'blue'),
-    ],
-    image: 'assets/images/carrent.png',
-    sourceCodeLink: 'https://github.com/',
-  ),
-  Project(
-    name: 'Learning Management System (Backend)',
-    description:
-        'Developed a backend system for a Learning Management System using Spring Boot. Implemented REST APIs for user management, course handling, and authentication. Designed database schemas and ensured scalable and maintainable backend architecture.',
-    tags: [
-      ProjectTag(name: 'springboot', colorType: 'green'),
-      ProjectTag(name: 'restapi', colorType: 'blue'),
-      ProjectTag(name: 'postgresql', colorType: 'pink'),
-    ],
-    image: 'assets/images/jobit.png',
-    sourceCodeLink: 'https://github.com/',
-  ),
-  Project(
-    name: 'E-commerce Application',
-    description:
-        'Built an e-commerce application with product listing, cart, and order management features. Developed backend APIs using Spring Boot and integrated them with a Flutter frontend. Focused on clean architecture and smooth user experience.',
-    tags: [
-      ProjectTag(name: 'flutter', colorType: 'blue'),
-      ProjectTag(name: 'springboot', colorType: 'green'),
+      ProjectTag(name: 'ollama', colorType: 'blue'),
+      ProjectTag(name: 'postgresql', colorType: 'green'),
       ProjectTag(name: 'restapi', colorType: 'pink'),
     ],
-    image: 'assets/images/tripguide.png',
-    sourceCodeLink: 'https://github.com/',
+    image: 'assets/images/carrent.png',
+    sourceCodeLink: 'https://github.com/kupendraV39',
+  ),
+  Project(
+    name: 'Learning Management System (LMS)',
+    description:
+        'Developed a Java & Spring Boot backend service with Role-Based Access Control (RBAC) for Admins, Instructors, and Students. Built course enrollment, progress tracking, and gradebook modules with transactional consistency to prevent concurrency conflicts.',
+    tags: [
+      ProjectTag(name: 'java', colorType: 'blue'),
+      ProjectTag(name: 'springboot', colorType: 'green'),
+      ProjectTag(name: 'springmvc', colorType: 'pink'),
+      ProjectTag(name: 'mysql', colorType: 'blue'),
+      ProjectTag(name: 'restapi', colorType: 'green'),
+    ],
+    image: 'assets/images/jobit.png',
+    sourceCodeLink: 'https://github.com/kupendraV39',
   ),
 ];

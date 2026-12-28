@@ -50,21 +50,27 @@ class _WorksSectionState extends State<WorksSection> {
             ),
           ).animate(target: _visible ? 1 : 0).fadeIn(duration: 600.ms),
           const SizedBox(height: 60),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: count,
-              crossAxisSpacing: 24,
-              mainAxisSpacing: 24,
-              childAspectRatio: 0.72,
-            ),
-            itemCount: projects.length,
-            itemBuilder: (_, i) => _ProjectCard(
-              project: projects[i],
-              index: i,
-              visible: _visible,
-            ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const spacing = 24.0;
+              final cols = count < 1 ? 1 : (count > 2 ? 2 : count);
+              final cardWidth =
+                  (constraints.maxWidth - spacing * (cols - 1)) / cols;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: projects.asMap().entries.map((entry) {
+                  return SizedBox(
+                    width: cardWidth,
+                    child: _ProjectCard(
+                      project: entry.value,
+                      index: entry.key,
+                      visible: _visible,
+                    ),
+                  );
+                }).toList(),
+              );
+            },
           ),
         ],
       ),
@@ -191,10 +197,8 @@ class _ProjectCard extends StatelessWidget {
                     style: GoogleFonts.poppins(
                       fontSize: 13,
                       color: AppColors.secondary,
-                      height: 1.5,
+                      height: 1.6,
                     ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
                   ),
 
                   const SizedBox(height: 10),

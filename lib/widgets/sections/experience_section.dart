@@ -38,6 +38,13 @@ class _ExperienceSectionState extends State<ExperienceSection> {
           ),
           const SizedBox(height: 60),
           _Timeline(experiences: experiences, visible: _visible),
+          const SizedBox(height: 60),
+          const SectionHeader(
+            subtitle: AppConfig.educationSub,
+            title: AppConfig.educationHead,
+          ),
+          const SizedBox(height: 24),
+          ...educationList.map((edu) => _EducationCard(item: edu)),
         ],
       ),
     );
@@ -136,10 +143,24 @@ class _TimelineItem extends StatelessWidget {
                 child: Image.asset(
                   experience.icon,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const Icon(
-                    Icons.work,
-                    color: AppColors.white,
-                  ),
+                  errorBuilder: (_, __, ___) {
+                    final initials = experience.companyName
+                        .split(RegExp(r'[\s,]+'))
+                        .where((w) => w.isNotEmpty)
+                        .take(1)
+                        .map((w) => w[0].toUpperCase())
+                        .join();
+                    return Center(
+                      child: Text(
+                        initials.isEmpty ? 'W' : initials,
+                        style: GoogleFonts.poppins(
+                          color: AppColors.accent,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
               // Vertical line
@@ -255,6 +276,83 @@ class _ExperienceCard extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EducationCard extends StatelessWidget {
+  const _EducationCard({required this.item});
+  final EducationItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1d1836),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.accent.withOpacity(0.25),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.accent.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(
+              Icons.school_rounded,
+              color: AppColors.accent,
+              size: 28,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.degree,
+                  style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.white,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item.institution,
+                  style: GoogleFonts.poppins(
+                    fontSize: 14,
+                    color: AppColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item.year,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

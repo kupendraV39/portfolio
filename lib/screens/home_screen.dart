@@ -9,7 +9,6 @@ import '../widgets/sections/about_section.dart';
 import '../widgets/sections/experience_section.dart';
 import '../widgets/sections/tech_section.dart';
 import '../widgets/sections/works_section.dart';
-import '../widgets/sections/feedbacks_section.dart';
 import '../widgets/sections/contact_section.dart';
 
 /// Mirrors App.tsx — single-page scroll layout with all sections.
@@ -20,8 +19,7 @@ import '../widgets/sections/contact_section.dart';
 ///  2  Experience
 ///  3  Tech
 ///  4  Works
-///  5  Feedbacks
-///  6  Contact
+///  5  Contact
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -45,9 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
     2: 'work', // experience maps to 'work' nav
     3: 'tech',
     4: 'work', // projects also in 'work'
-    5: 'feedbacks',
-    6: 'contact',
-    7: 'download', // extra section for download link (not in design)
+    5: 'contact',
+    6: 'download', // extra section for download link (not in design)
   };
 
   @override
@@ -88,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ph = Responsive.paddingH(context);
+    Responsive.paddingH(context);
     final isMobile = Responsive.isMobile(context);
 
     // Section list with padding helpers
@@ -128,12 +125,11 @@ class _HomeScreenState extends State<HomeScreen> {
         child: const WorksSection(),
       ),
 
-      // 5 — Feedbacks
-      const FeedbacksSection(),
-
-      // 6 — Contact (dark section with stars)
-      SizedBox(
-        height: MediaQuery.of(context).size.height,
+      // 5 — Contact (dark section with stars)
+      ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: MediaQuery.of(context).size.height,
+        ),
         child: StarsBackground(
           child: Padding(
             padding: Responsive.sectionPadding(context),

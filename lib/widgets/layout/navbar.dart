@@ -57,7 +57,7 @@ class _AppNavbarState extends State<AppNavbar> {
       case 'work':
         return 4;
       case 'contact':
-        return 6;
+        return 5;
       default:
         return 0;
     }
@@ -178,7 +178,7 @@ class MobileNavMenu extends StatelessWidget {
       case 'work':
         return 4;
       case 'contact':
-        return 6;
+        return 5;
       default:
         return 0;
     }
